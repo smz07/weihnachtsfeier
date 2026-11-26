@@ -1,1 +1,418 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf8f1">
+  <title>Frohe Weihnachten!</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Georgia, "Times New Roman", serif;
+      color: #38250d;
+      background: #fbf8f1;
+    }
 
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      position: relative;
+      overflow-x: hidden;
+      min-height: 100vh;
+      margin: 0;
+      padding: clamp(2.4rem, 6.5vh, 4.4rem) 1rem;
+      display: grid;
+      place-items: center;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(184, 134, 43, 0.045) 0px,
+          rgba(184, 134, 43, 0.045) 18px,
+          transparent 18px,
+          transparent 42px
+        ),
+        radial-gradient(circle at 50% 18%, #fffdf8 0%, #f7f1e3 55%, #efe5cf 100%);
+    }
+
+   
+    .festive-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    
+    .poinsettia {
+      position: absolute;
+      width: 102px;
+      height: 102px;
+      opacity: 0.22;
+      color: #9e2a2b;
+    }
+
+    .poinsettia.top-left {
+      top: 3%;
+      left: 3%;
+      transform: rotate(-14deg);
+    }
+
+    .poinsettia.top-right {
+      top: 3%;
+      right: 3%;
+      transform: rotate(18deg) scale(0.92);
+    }
+
+    .poinsettia.mid-left {
+      top: 36%;
+      left: 2.5%;
+      width: 82px;
+      height: 82px;
+      opacity: 0.17;
+      transform: rotate(12deg);
+    }
+
+    .poinsettia.mid-right {
+      top: 40%;
+      right: 2.5%;
+      width: 82px;
+      height: 82px;
+      opacity: 0.17;
+      transform: rotate(-18deg);
+    }
+
+    
+    .sparkle {
+      position: absolute;
+      opacity: 0.34;
+      font-size: 1.15rem;
+      user-select: none;
+    }
+
+    .s1 { top: 14%; left: 15%; color: #2f6645; }
+    .s2 { top: 20%; right: 16%; color: #9e2a2b; font-size: 1rem; }
+    .s3 { top: 54%; left: 11%; color: #9e2a2b; font-size: 1.2rem; }
+    .s4 { top: 56%; right: 11%; color: #2f6645; }
+    .s5 { top: 26%; left: 7%; color: #2f6645; font-size: 0.95rem; }
+    .s6 { top: 28%; right: 7%; color: #9e2a2b; font-size: 0.95rem; }
+
+    
+    .reindeer {
+      position: absolute;
+      bottom: 4%;
+      width: 138px;
+      height: 138px;
+      opacity: 0.24;
+      color: #7a4922;
+    }
+
+    .reindeer.left {
+      left: max(2.5vw, 20px);
+    }
+
+    .reindeer.right {
+      right: max(2.5vw, 20px);
+      transform: scaleX(-1);
+    }
+
+   
+    .ribbon {
+      --gold-deep: #96631a;
+      --gold: #d3a443;
+      --gold-light: #f7e4a4;
+      position: relative;
+      z-index: 2;
+      isolation: isolate;
+      width: min(100%, 580px);
+      margin: 1rem 0;
+      padding: clamp(3.6rem, 8.5vw, 4.8rem) clamp(1.35rem, 6vw, 3.2rem);
+      background:
+        linear-gradient(90deg,
+          #a87625 0%,
+          #e5c16e 8%,
+          #f9edc3 15%,
+          #d5aa4e 23%,
+          #f2d889 34%,
+          #c39135 48%,
+          #f5df9e 60%,
+          #d5a744 73%,
+          #f8e9b4 83%,
+          #b5832d 93%,
+          #e7c779 100%);
+      border-inline: 1px solid rgba(255, 249, 218, 0.9);
+      box-shadow:
+        0 24px 45px rgba(62, 42, 13, 0.22),
+        0 5px 12px rgba(62, 42, 13, 0.14),
+        inset 9px 0 14px rgba(108, 70, 14, 0.14),
+        inset -9px 0 14px rgba(108, 70, 14, 0.12);
+    }
+
+    .ribbon::before,
+    .ribbon::after {
+      position: absolute;
+      z-index: -1;
+      right: -1px;
+      left: -1px;
+      height: 82px;
+      content: "";
+      border: 1px solid rgba(255, 248, 218, 0.72);
+      border-radius: 50%;
+      background:
+        linear-gradient(180deg,
+          #805312 0%,
+          #b98226 13%,
+          #f8e7ae 29%,
+          #d5a744 43%,
+          #f5df9e 57%,
+          #bf8d31 72%,
+          #8b5c17 87%,
+          #f1d78d 100%);
+      box-shadow:
+        0 12px 18px rgba(62, 42, 13, 0.24),
+        0 3px 6px rgba(62, 42, 13, 0.14),
+        inset 0 3px 5px rgba(255, 255, 255, 0.82),
+        inset 0 -5px 8px rgba(90, 56, 9, 0.38);
+    }
+
+    .ribbon::before {
+      top: -42px;
+    }
+
+    .ribbon::after {
+      bottom: -42px;
+      transform: scaleY(-1);
+    }
+
+    .inner-border {
+      position: absolute;
+      inset: 42px 15px;
+      pointer-events: none;
+      border: 1px solid rgba(116, 77, 21, 0.45);
+      border-radius: 7px;
+      outline: 1px solid rgba(255, 248, 219, 0.65);
+      outline-offset: -5px;
+    }
+
+    .inner-border::before,
+    .inner-border::after {
+      position: absolute;
+      right: 7px;
+      left: 7px;
+      height: 1px;
+      content: "";
+      background: linear-gradient(90deg, transparent, rgba(116, 77, 21, 0.55), transparent);
+    }
+
+    .inner-border::before {
+      top: 8px;
+    }
+
+    .inner-border::after {
+      bottom: 8px;
+    }
+
+    .decoration {
+      margin: 0 0 0.75rem;
+      color: rgba(99, 65, 17, 0.75);
+      font-size: 1.25rem;
+      letter-spacing: 0.8em;
+      text-align: center;
+      text-indent: 0.8em;
+    }
+
+    h1 {
+      margin: 0;
+      color: #3b250a;
+      font-size: clamp(1.85rem, 5.8vw, 2.65rem);
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      line-height: 1.15;
+      text-align: center;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.72);
+    }
+
+    .rule {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin: 0.95rem auto 1.2rem;
+      color: #6b4818;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    .rule::before,
+    .rule::after {
+      flex: 1;
+      height: 1px;
+      content: "";
+      background: linear-gradient(90deg, transparent, rgba(92, 59, 15, 0.65));
+    }
+
+    .rule::after {
+      transform: scaleX(-1);
+    }
+
+    .poem {
+      margin: 0;
+      font-size: clamp(1.06rem, 3.6vw, 1.26rem);
+      font-weight: 500;
+      line-height: 1.56;
+      text-align: center;
+      text-wrap: pretty;
+    }
+
+    .poem p {
+      margin: 0 0 0.95em;
+    }
+
+    .poem p:last-child {
+      margin-bottom: 0;
+    }
+
+    .closing {
+      margin: 1.1rem 0 0;
+      color: rgba(99, 65, 17, 0.75);
+      font-size: 1.1rem;
+      letter-spacing: 0.4em;
+      text-align: center;
+      text-indent: 0.4em;
+    }
+
+    @media (max-width: 980px) {
+      .reindeer,
+      .poinsettia.mid-left,
+      .poinsettia.mid-right {
+        display: none;
+      }
+
+      .poinsettia {
+        width: 72px;
+        height: 72px;
+        opacity: 0.16;
+      }
+    }
+
+    @media (max-width: 420px) {
+      body {
+        padding-inline: 0.85rem;
+      }
+
+      .ribbon {
+        padding-inline: 1.25rem;
+      }
+
+      .inner-border {
+        inset-inline: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="festive-bg" aria-hidden="true">
+    <svg class="poinsettia top-left" viewBox="0 0 100 100" fill="currentColor">
+      <path d="M50 8 C56 26, 62 36, 50 50 C38 36, 44 26, 50 8 Z"/>
+      <path d="M50 92 C56 74, 62 64, 50 50 C38 64, 44 74, 50 92 Z"/>
+      <path d="M8 50 C26 44, 36 38, 50 50 C36 62, 26 56, 8 50 Z"/>
+      <path d="M92 50 C74 44, 64 38, 50 50 C64 62, 74 56, 92 50 Z"/>
+      <path d="M20 20 C36 28, 44 36, 50 50 C36 44, 28 36, 20 20 Z"/>
+      <path d="M80 20 C72 36, 64 44, 50 50 C56 36, 64 28, 80 20 Z"/>
+      <path d="M20 80 C28 64, 36 56, 50 50 C44 64, 36 72, 20 80 Z"/>
+      <path d="M80 80 C64 72, 56 64, 50 50 C64 56, 72 64, 80 80 Z"/>
+      <circle cx="50" cy="50" r="5" fill="#5e1718"/>
+    </svg>
+
+    <svg class="poinsettia top-right" viewBox="0 0 100 100" fill="currentColor">
+      <path d="M50 8 C56 26, 62 36, 50 50 C38 36, 44 26, 50 8 Z"/>
+      <path d="M50 92 C56 74, 62 64, 50 50 C38 64, 44 74, 50 92 Z"/>
+      <path d="M8 50 C26 44, 36 38, 50 50 C36 62, 26 56, 8 50 Z"/>
+      <path d="M92 50 C74 44, 64 38, 50 50 C64 62, 74 56, 92 50 Z"/>
+      <path d="M20 20 C36 28, 44 36, 50 50 C36 44, 28 36, 20 20 Z"/>
+      <path d="M80 20 C72 36, 64 44, 50 50 C56 36, 64 28, 80 20 Z"/>
+      <path d="M20 80 C28 64, 36 56, 50 50 C44 64, 36 72, 20 80 Z"/>
+      <path d="M80 80 C64 72, 56 64, 50 50 C64 56, 72 64, 80 80 Z"/>
+      <circle cx="50" cy="50" r="5" fill="#5e1718"/>
+    </svg>
+
+    <svg class="poinsettia mid-left" viewBox="0 0 100 100" fill="currentColor">
+      <path d="M50 8 C56 26, 62 36, 50 50 C38 36, 44 26, 50 8 Z"/>
+      <path d="M50 92 C56 74, 62 64, 50 50 C38 64, 44 74, 50 92 Z"/>
+      <path d="M8 50 C26 44, 36 38, 50 50 C36 62, 26 56, 8 50 Z"/>
+      <path d="M92 50 C74 44, 64 38, 50 50 C64 62, 74 56, 92 50 Z"/>
+      <path d="M20 20 C36 28, 44 36, 50 50 C36 44, 28 36, 20 20 Z"/>
+      <path d="M80 20 C72 36, 64 44, 50 50 C56 36, 64 28, 80 20 Z"/>
+      <path d="M20 80 C28 64, 36 56, 50 50 C44 64, 36 72, 20 80 Z"/>
+      <path d="M80 80 C64 72, 56 64, 50 50 C64 56, 72 64, 80 80 Z"/>
+      <circle cx="50" cy="50" r="5" fill="#5e1718"/>
+    </svg>
+
+    <svg class="poinsettia mid-right" viewBox="0 0 100 100" fill="currentColor">
+      <path d="M50 8 C56 26, 62 36, 50 50 C38 36, 44 26, 50 8 Z"/>
+      <path d="M50 92 C56 74, 62 64, 50 50 C38 64, 44 74, 50 92 Z"/>
+      <path d="M8 50 C26 44, 36 38, 50 50 C36 62, 26 56, 8 50 Z"/>
+      <path d="M92 50 C74 44, 64 38, 50 50 C64 62, 74 56, 92 50 Z"/>
+      <path d="M20 20 C36 28, 44 36, 50 50 C36 44, 28 36, 20 20 Z"/>
+      <path d="M80 20 C72 36, 64 44, 50 50 C56 36, 64 28, 80 20 Z"/>
+      <path d="M20 80 C28 64, 36 56, 50 50 C44 64, 36 72, 20 80 Z"/>
+      <path d="M80 80 C64 72, 56 64, 50 50 C64 56, 72 64, 80 80 Z"/>
+      <circle cx="50" cy="50" r="5" fill="#5e1718"/>
+    </svg>
+
+    <span class="sparkle s1">❄</span>
+    <span class="sparkle s2">✦</span>
+    <span class="sparkle s3">✧</span>
+    <span class="sparkle s4">❄</span>
+    <span class="sparkle s5">✦</span>
+    <span class="sparkle s6">✧</span>
+
+    <svg class="reindeer left" viewBox="0 0 120 120" fill="currentColor">
+      <path d="M78 16 C76 24, 77 30, 80 35 M77 24 L70 19 M78 29 L85 24 M88 18 C86 26, 86 31, 84 36 M87 25 L94 21" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+      <path d="M83 35 C89 35, 95 38, 96 42 C96 45, 91 47, 86 47 L81 58 C81 64, 76 68, 68 69 L45 69 C39 69, 35 66, 34 61 L30 57 L33 55 L37 59 C43 57, 56 57, 67 57 L74 43 C75 38, 79 35, 83 35 Z"/>
+      <path d="M41 68 L36 98 L40 98 L46 69 Z M49 68 L53 98 L57 98 L54 68 Z M66 68 L63 98 L67 98 L71 68 Z M73 68 L79 98 L83 98 L77 67 Z"/>
+    </svg>
+
+    <svg class="reindeer right" viewBox="0 0 120 120" fill="currentColor">
+      <path d="M78 16 C76 24, 77 30, 80 35 M77 24 L70 19 M78 29 L85 24 M88 18 C86 26, 86 31, 84 36 M87 25 L94 21" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+      <path d="M83 35 C89 35, 95 38, 96 42 C96 45, 91 47, 86 47 L81 58 C81 64, 76 68, 68 69 L45 69 C39 69, 35 66, 34 61 L30 57 L33 55 L37 59 C43 57, 56 57, 67 57 L74 43 C75 38, 79 35, 83 35 Z"/>
+      <path d="M41 68 L36 98 L40 98 L46 69 Z M49 68 L53 98 L57 98 L54 68 Z M66 68 L63 98 L67 98 L71 68 Z M73 68 L79 98 L83 98 L77 67 Z"/>
+    </svg>
+  </div>
+
+  <main class="ribbon" aria-labelledby="poem-title">
+    <div class="inner-border" aria-hidden="true"></div>
+    <p class="decoration" aria-hidden="true">❄ ✧ ❄</p>
+    <h1 id="poem-title">Frohe Weihnachten!</h1>
+    <div class="rule" aria-hidden="true">✦</div>
+
+    <div class="poem">
+      <p>
+        Bei Kerzenschein und Tannenduft,<br>
+        liegt Weihnachtsfreude in der Luft.<br>
+        Bevor wir gleich das Glas erheben,<br>
+        woll'n wir dir heut ein Loblied geben.
+      </p>
+      <p>
+        Stets motiviert und voller Schwung,<br>
+        hältst du die ganze Werkstatt jung.<br>
+        Flexibel meisterst du das Spiel,<br>
+        und führst uns sicher an das Ziel.
+      </p>
+      <p>
+        Was du hier leistest, ist viel wert,<br>
+        drum wird dein Einsatz hier geehrt.<br>
+        Selbst der Chef, sonst eher rar,<br>
+        spricht voller Lob — ganz wunderbar!
+      </p>
+      <p>
+        Frohes Fest und vielen Dank,<br>
+        wir stoßen mit dir an — auf's nächste Jahr!
+      </p>
+    </div>
+
+    <p class="closing" aria-hidden="true">✧ ❄ ✧</p>
+  </main>
+</body>
+</html>
